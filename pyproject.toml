@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kilogram"
+version = "0.1.0"
+description = "Bridge Kilo CLI reports (~/.kilogram) to Telegram and tmux"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-telegram-bot[socks]>=21.0",
+]
+
+[project.scripts]
+kilogram = "kilogram.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kilogram"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"kilogram/structured_report_bundled.md" = "kilogram/structured_report_bundled.md"
