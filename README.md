@@ -1,6 +1,8 @@
 # Kilogram
 
-Python CLI that watches `~/.kilogram/latest_report.json` and `latest_report.html`, pushes updates to a Telegram bot (**reports appear in the chat** using Telegram’s HTML formatting—no need to open an attachment), and forwards your replies (text or inline buttons) into a **tmux** pane running Kilo—then runs `run_skill structured_report` to close the loop.
+Kilogram wires together **tmux**, an **agent CLI** (e.g. Kilo) running in a tmux pane, and a **Telegram bot**. From Telegram you can **drive the agent** (typed commands or inline choices) and **read results**—status, metrics, and HTML/JSON reports—while a **long-running task** keeps going in tmux without you staying at that terminal.
+
+**Mechanics:** a small Python process watches `~/.kilogram/latest_report.{json,html}` and posts updates to Telegram (in-chat formatted text by default; optional file upload). Outbound messages are injected into the pane with `tmux send-keys`; a follow-up skill refresh keeps the report loop alive.
 
 ## Prerequisites
 
